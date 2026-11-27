@@ -6,7 +6,6 @@ final class RemoteConfigService {
     static let shared = RemoteConfigService()
 
     static let termsOfUseURLKey = "app_terms_of_use_url"
-    static let appUsageDataURLKey = "app_usage_data"
     static let privacyPolicyURLKey = "privacy_policy_url"
 
     private let remoteConfig: RemoteConfig

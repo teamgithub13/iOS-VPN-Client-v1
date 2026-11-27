@@ -11,7 +11,7 @@ struct DataCollectionVPN1View: View {
     var agreeAction: (() -> Void)?
     var privacyPolicyVPN1Action: (() -> Void)?
 
-    @State private var appUsageDataURL: URL?
+    private static let appUsageDataURL = URL(string: "https://sites.google.com/view/data-collection-v1")!
 
     var body: some View {
         VStack(spacing: 20) {
@@ -35,18 +35,13 @@ struct DataCollectionVPN1View: View {
                     .font(.custom("AlbertSans-SemiBold", size: 28))
             }
 
-            if let urlVPN1 = appUsageDataURL {
-                WebViewVPN1(urlVPN1: urlVPN1)
-                    .frame(maxHeight: .infinity)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(.gray.opacity(0.5), lineWidth: 1)
-                    )
-                    .clipShape(RoundedRectangle(cornerRadius: 20))
-            } else {
-                ProgressView()
-                    .frame(maxHeight: .infinity)
-            }
+            WebViewVPN1(urlVPN1: Self.appUsageDataURL)
+                .frame(maxHeight: .infinity)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(.gray.opacity(0.5), lineWidth: 1)
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 20))
 
             // Кнопки — только на первом вводном экране
             if isInitialPresentation {
@@ -88,12 +83,5 @@ struct DataCollectionVPN1View: View {
             }
         }
         .padding()
-        .task {
-            guard appUsageDataURL == nil else { return }
-            appUsageDataURL = await RemoteConfigService.shared.loadURL(
-                forKey: RemoteConfigService.appUsageDataURLKey,
-                fallback: "https://www.google.com/"
-            )
-        }
     }
 }
